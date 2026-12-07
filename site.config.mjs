@@ -35,6 +35,7 @@ export default {
       logo: 'frontend/public/logo.svg',
       accent: '#0ea5e9',
       kind: 'Application locale (Docker)',
+      seoTitle: 'GeoSillage : préparer des photos pour Panoramax',
       pitch: 'Transformez le dossier d’une sortie (photos 360° ou de smartphone) en séquences prêtes à publier sur Panoramax : découpage, positions, caps et export.',
       promise: [
         'Découpage en séquences au clavier, arrêts et doublons signalés',
@@ -50,6 +51,7 @@ export default {
       // Textes anglais ; la documentation détaillée reste en français tant que l'outil n'a pas de guide anglais.
       en: {
         kind: 'Local app (Docker)',
+        seoTitle: 'GeoSillage: prepare photos for Panoramax',
         pitch: 'Turn a ride folder (360° or smartphone photos) into sequences ready to publish on Panoramax: splitting, positions, headings and export.',
         promise: [
           'Keyboard-driven splitting into sequences, with stops and duplicates flagged',
@@ -96,6 +98,7 @@ export default {
       accent: '#f97316',
       kind: 'Application web, sans installation',
       live: 'https://panofix.my-heb.eu/',
+      seoTitle: 'Pan360 FixExif : corriger horizon et cap 360°',
       pitch: 'Redressez l’horizon et le cap de vos photos 360° déjà publiées, avec un affichage identique à celui de Panoramax.',
       promise: [
         'Photo affichée comme sur Panoramax : vous voyez le résultat avant d’enregistrer',
@@ -108,6 +111,7 @@ export default {
       cta: { label: 'Ouvrir l’application', href: 'https://panofix.my-heb.eu/' },
       en: {
         kind: 'Web app, nothing to install',
+        seoTitle: 'Pan360 FixExif: fix 360° horizon and heading',
         pitch: 'Straighten the horizon and heading of your already published 360° photos, with a display identical to Panoramax.',
         promise: [
           'Photo displayed as on Panoramax: you see the result before saving',

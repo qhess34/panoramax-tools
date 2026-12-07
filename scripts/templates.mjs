@@ -55,13 +55,18 @@ export function layout({ site, page, prefix, title, description, body, active, c
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="${esc(url(L, canonical))}">
 ${alternates}<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.title)}">
 <meta property="og:locale" content="${L.ogLocale}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url(L, canonical))}">
-${page.ogImage ? `<meta property="og:image" content="${esc(site.siteUrl + '/' + page.ogImage)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+<meta name="twitter:card" content="${page.ogImage ? 'summary_large_image' : 'summary'}">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+${page.ogImage ? `<meta property="og:image" content="${esc(site.siteUrl + '/' + page.ogImage)}">\n<meta property="og:image:alt" content="${esc(fullTitle)}">` : ''}
 <meta name="theme-color" content="#0b1f33">
 <link rel="icon" href="${rp}assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="${esc(U.feedTitle(site.title))}" href="${prefix}feed.xml">

@@ -267,17 +267,28 @@ function buildLocale(L, baseSite) {
           ogImage: site.tools[0].heroUrl,
           jsonLd: {
             '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            itemListElement: site.tools.map((t, i) => ({
-              '@type': 'SoftwareApplication',
-              position: i + 1,
-              name: t.name,
-              description: t.pitch,
-              inLanguage: L.htmlLang,
-              applicationCategory: 'MultimediaApplication',
-              offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-              url: `${site.siteUrl}/${L.dir}${t.id}/`,
-            })),
+            '@graph': [
+              {
+                '@type': 'WebSite',
+                name: site.title,
+                description: site.description,
+                url: `${site.siteUrl}/${L.dir}`,
+                inLanguage: L.htmlLang,
+              },
+              {
+                '@type': 'ItemList',
+                itemListElement: site.tools.map((t, i) => ({
+                  '@type': 'SoftwareApplication',
+                  position: i + 1,
+                  name: t.name,
+                  description: t.pitch,
+                  inLanguage: L.htmlLang,
+                  applicationCategory: 'MultimediaApplication',
+                  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+                  url: `${site.siteUrl}/${L.dir}${t.id}/`,
+                })),
+              },
+            ],
           },
         },
       }),
@@ -294,6 +305,7 @@ function buildLocale(L, baseSite) {
     const guideHref = hasDocs ? 'guide/' : `${rp}${tool.id}/guide/`; // sans guide dans la langue, on renvoie vers le guide français
     const sections = [];
     let steps = [];
+    let faqLd = [];
     let gallery = [];
     let sc = [];
 
@@ -373,6 +385,7 @@ function buildLocale(L, baseSite) {
       const install = sectionHtml(tool.doc(tool.install.file), tool.install.section, opts);
       const notes = tool.notes && sectionHtml(tool.doc(tool.notes.file), tool.notes.section, opts);
       const faq = tool.faq ? faqFrom(tool.doc(tool.faq.file), tool.faq.section, opts) : [];
+      faqLd = faq;
       sections.push(`<section class="band"><div class="wrap two-col" id="demarrer">
   <div class="prose">
     <p class="eyebrow">${esc(tool.live ? U.start : U.install)}</p>
@@ -461,7 +474,7 @@ ${sections.join('\n')}
         prefix,
         canonical: `${tool.id}/`,
         active: tool.id,
-        title: tool.name,
+        title: tool.seoTitle || tool.name,
         description: U.toolDesc(tool.name, tool.pitch),
         body,
         page: {
@@ -469,16 +482,43 @@ ${sections.join('\n')}
           ogImage: tool.heroUrl,
           jsonLd: {
             '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: tool.name,
-            description: tool.pitch,
-            inLanguage: L.htmlLang,
-            applicationCategory: 'MultimediaApplication',
-            operatingSystem: tool.live ? (fr ? 'Navigateur web' : 'Web browser') : 'Linux, macOS, Windows (Docker)',
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-            url: `${site.siteUrl}/${L.dir}${tool.id}/`,
-            codeRepository: `https://github.com/${tool.repo}`,
-            dateModified: tool.source.date,
+            '@graph': [
+              {
+                '@type': 'SoftwareApplication',
+                name: tool.name,
+                description: tool.pitch,
+                inLanguage: L.htmlLang,
+                applicationCategory: 'MultimediaApplication',
+                operatingSystem: tool.live ? (fr ? 'Navigateur web' : 'Web browser') : 'Linux, macOS, Windows (Docker)',
+                isAccessibleForFree: true,
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+                featureList: tool.promise,
+                ...(tool.license ? { license: `https://spdx.org/licenses/${tool.license.id}.html` } : {}),
+                url: `${site.siteUrl}/${L.dir}${tool.id}/`,
+                codeRepository: `https://github.com/${tool.repo}`,
+                sameAs: [`https://github.com/${tool.repo}`],
+                dateModified: tool.source.date,
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: U.home, item: `${site.siteUrl}/${L.dir}` },
+                  { '@type': 'ListItem', position: 2, name: tool.name, item: `${site.siteUrl}/${L.dir}${tool.id}/` },
+                ],
+              },
+              ...(faqLd.length
+                ? [
+                    {
+                      '@type': 'FAQPage',
+                      mainEntity: faqLd.map((f) => ({
+                        '@type': 'Question',
+                        name: f.q,
+                        acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() },
+                      })),
+                    },
+                  ]
+                : []),
+            ],
           },
         },
       }),
@@ -636,10 +676,52 @@ const xml = (s) => esc(s);
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${xml(site.siteUrl + '/' + p)}</loc><lastmod>${site.builtAt.slice(0, 10)}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages
+  .map((p) => {
+    // Alternatives de langue : la même page sous chaque langue qui la propose.
+    const base = p.replace(/^en\//, '');
+    const alts = locales.filter((l) => pages.includes(l.dir + base));
+    const links = alts.length > 1
+      ? alts.map((l) => `<xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${xml(site.siteUrl + '/' + l.dir + base)}"/>`).join('') +
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(site.siteUrl + '/' + base)}"/>`
+      : '';
+    return `  <url><loc>${xml(site.siteUrl + '/' + p)}</loc><lastmod>${site.builtAt.slice(0, 10)}</lastmod>${links}</url>`;
+  })
+  .join('\n')}
 </urlset>
 `,
+);
+// llms.txt : présentation courte pour les moteurs de réponse (IA), tirée de la configuration.
+write(
+  'llms.txt',
+  [
+    `# ${site.title}`,
+    '',
+    `> ${site.description}`,
+    '',
+    ...site.tools.flatMap((t) => [
+      `## ${t.name}`,
+      '',
+      `${t.pitch} ${t.audience}`,
+      '',
+      ...t.promise.map((p) => `- ${p}`),
+      '',
+      `- Page : ${site.siteUrl}/${t.id}/ (English: ${site.siteUrl}/en/${t.id}/)`,
+      ...(t.guidePage ? [`- Guide : ${site.siteUrl}/${t.id}/guide/`] : []),
+      `- Code source : https://github.com/${t.repo}`,
+      ...(t.license ? [`- Licence : ${t.license.id}`] : []),
+      '',
+    ]),
+    '## Nouveautés',
+    '',
+    `- ${site.siteUrl}/nouveautes/ (flux : ${site.siteUrl}/feed.xml)`,
+    '',
+    '## Précision',
+    '',
+    "Site amateur et indépendant de l'organisation Panoramax (aucun lien officiel).",
+    '',
+  ].join('\n'),
 );
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
 write(

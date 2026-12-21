@@ -9,11 +9,11 @@
       "date": "2026-12-21",
       "tool": "geosillage",
       "title": "Nadir des photos 360° : floutage ou logo",
-      "text": "Masquez le bas de l’image (perche, casque) par un floutage façon Street View ou par votre logo. Réglage avec aperçu, appliqué à l’export en mode Copier, sans recompresser l’image.",
+      "text": "Masquez le bas de l’image (perche, casque) par un floutage ou par votre logo. Réglage avec aperçu, appliqué à l’export en mode Copier, sans recompresser l’image.",
       "link": "guide/#8-exporter",
       "en": {
         "title": "360° nadir: blur or logo",
-        "text": "Hide the bottom of the image (pole, helmet) with a Street View-style blur or your logo. Set it with a preview; applied on export in Copy mode, without recompressing the image.",
+        "text": "Hide the bottom of the image (pole, helmet) with a blur or your logo. Set it with a preview; applied on export in Copy mode, without recompressing the image.",
         "link": "guide/#8-exporting"
       }
     },

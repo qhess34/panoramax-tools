@@ -1,7 +1,7 @@
 {
   "_lisez-moi": "Nouveautés affichées sur le site. Rédigées à la main (ou par le skill /update-site) : uniquement des fonctionnalités utiles à l'utilisateur, jamais de modification technique. « reviewed » = dernier commit de chaque outil déjà passé en revue. « link » est relatif à la page de l'outil (ex. guide/#8-exporter). Chaque entrée porte aussi sa traduction anglaise dans « en » ({ title, text }) : obligatoire (npm run check).",
   "reviewed": {
-    "qhess34/geosillage": "88f1b183d9dc72686071ba60464d1f02f9bb9a42",
+    "qhess34/geosillage": "cbde898d086bdc60790de326e82f23733104c7ae",
     "qhess34/pan360-fixexif": "9010a84671804cce3d152a0d4997812392be76d1"
   },
   "entries": [
@@ -21,11 +21,11 @@
       "date": "2026-12-21",
       "tool": "geosillage",
       "title": "Nadir des photos 360° : floutage ou logo",
-      "text": "Masquez le bas de l’image (perche, casque) par un floutage ou par votre logo. Réglage avec aperçu, appliqué à l’export en mode Copier, sans recompresser l’image.",
+      "text": "Masquez le bas de l’image (perche, casque) par un floutage dessiné au pinceau, à la gomme ou au polygone, ou par votre logo. Aperçu, puis application à l’export en mode Copier, sans recompresser.",
       "link": "guide/#8-exporter",
       "en": {
         "title": "360° nadir: blur or logo",
-        "text": "Hide the bottom of the image (pole, helmet) with a blur or your logo. Set it with a preview; applied on export in Copy mode, without recompressing the image.",
+        "text": "Hide the bottom of the image (pole, helmet) with a blur drawn with a brush, eraser or polygon, or with your logo. Preview, then applied on export in Copy mode, without recompressing.",
         "link": "guide/#8-exporting"
       }
     },

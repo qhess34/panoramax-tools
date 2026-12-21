@@ -1,10 +1,22 @@
 {
   "_lisez-moi": "Nouveautés affichées sur le site. Rédigées à la main (ou par le skill /update-site) : uniquement des fonctionnalités utiles à l'utilisateur, jamais de modification technique. « reviewed » = dernier commit de chaque outil déjà passé en revue. « link » est relatif à la page de l'outil (ex. guide/#8-exporter). Chaque entrée porte aussi sa traduction anglaise dans « en » ({ title, text }) : obligatoire (npm run check).",
   "reviewed": {
-    "qhess34/geosillage": "ff72717c89b8529cb9855e6fc71becea547e11cf",
+    "qhess34/geosillage": "88f1b183d9dc72686071ba60464d1f02f9bb9a42",
     "qhess34/pan360-fixexif": "9010a84671804cce3d152a0d4997812392be76d1"
   },
   "entries": [
+    {
+      "date": "2026-12-21",
+      "tool": "geosillage",
+      "title": "Import : cochez dossiers et photos",
+      "text": "Choisissez ce qu’on importe dans une arborescence à cases à cocher : dossiers entiers, photos une à une, dans plusieurs dossiers à la fois, avec le nombre de photos sélectionnées.",
+      "link": "guide/#2-projets",
+      "en": {
+        "title": "Import: tick folders and photos",
+        "text": "Choose what to import in a tree with checkboxes: whole folders, photos one by one, across several folders at once, with the number of selected photos shown.",
+        "link": "guide/#2-projects"
+      }
+    },
     {
       "date": "2026-12-21",
       "tool": "geosillage",

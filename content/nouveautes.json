@@ -1,10 +1,34 @@
 {
   "_lisez-moi": "Nouveautés affichées sur le site. Rédigées à la main (ou par le skill /update-site) : uniquement des fonctionnalités utiles à l'utilisateur, jamais de modification technique. « reviewed » = dernier commit de chaque outil déjà passé en revue. « link » est relatif à la page de l'outil (ex. guide/#8-exporter). Chaque entrée porte aussi sa traduction anglaise dans « en » ({ title, text }) : obligatoire (npm run check).",
   "reviewed": {
-    "qhess34/geosillage": "d1afd1bd3d18881cc24ee5d668f8904b4ea3fdda",
+    "qhess34/geosillage": "ff72717c89b8529cb9855e6fc71becea547e11cf",
     "qhess34/pan360-fixexif": "9010a84671804cce3d152a0d4997812392be76d1"
   },
   "entries": [
+    {
+      "date": "2026-12-21",
+      "tool": "geosillage",
+      "title": "Nadir des photos 360° : floutage ou logo",
+      "text": "Masquez le bas de l’image (perche, casque) par un floutage façon Street View ou par votre logo. Réglage avec aperçu, appliqué à l’export en mode Copier, sans recompresser l’image.",
+      "link": "guide/#8-exporter",
+      "en": {
+        "title": "360° nadir: blur or logo",
+        "text": "Hide the bottom of the image (pole, helmet) with a Street View-style blur or your logo. Set it with a preview; applied on export in Copy mode, without recompressing the image.",
+        "link": "guide/#8-exporting"
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "tool": "geosillage",
+      "title": "Alertes ignorables et retrouvables",
+      "text": "Ignorez une alerte, ou tout un type d’alertes, quand elle ne vous concerne pas : elle ne compte plus dans les étapes, et vous pouvez la retrouver à tout moment.",
+      "link": "guide/#points-à-vérifier-avant-de-publier",
+      "en": {
+        "title": "Alerts you can dismiss and find again",
+        "text": "Dismiss an alert, or a whole type of alerts, when it does not concern you: it no longer counts in the steps, and you can find it again at any time.",
+        "link": "guide/#points-to-check-before-publishing"
+      }
+    },
     {
       "date": "2026-11-30",
       "tool": "geosillage",

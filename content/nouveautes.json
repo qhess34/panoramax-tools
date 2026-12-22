@@ -1,19 +1,19 @@
 {
   "_lisez-moi": "Nouveautés affichées sur le site. Rédigées à la main (ou par le skill /update-site) : uniquement des fonctionnalités utiles à l'utilisateur, jamais de modification technique. « reviewed » = dernier commit de chaque outil déjà passé en revue. « link » est relatif à la page de l'outil (ex. guide/#8-exporter). Chaque entrée porte aussi sa traduction anglaise dans « en » ({ title, text }) : obligatoire (npm run check).",
   "reviewed": {
-    "qhess34/geosillage": "b09c67a4033e659d272deac92f7c8c23ba0c06c5",
+    "qhess34/geosillage": "63adf610167ec0b74dc20687e6dec1370b4cd336",
     "qhess34/pan360-fixexif": "9010a84671804cce3d152a0d4997812392be76d1"
   },
   "entries": [
     {
       "date": "2026-12-22",
       "tool": "geosillage",
-      "title": "Nadir : profils par matériel et logo orientable",
-      "text": "Enregistrez vos réglages de nadir par matériel (casque, perche…) et appliquez-les à un projet. Le logo peut tourner de 0 à 359°, et la zone couverte s’étend jusqu’à 75° du nadir.",
+      "title": "Nadir : profils, logo orientable, GoPro MAX",
+      "text": "Profils de nadir par matériel (casque, perche…), logo orienté de 0 à 359°, zone jusqu’à 75°. Fonctionne sur les photos 360° GoPro MAX : métadonnées conservées, reste de la photo jamais recompressé.",
       "link": "guide/#3-lécran",
       "en": {
-        "title": "Nadir: profiles per equipment and rotatable logo",
-        "text": "Save your nadir settings per equipment (helmet, pole…) and apply them to a project. The logo can be rotated from 0 to 359°, and the covered area extends up to 75° from the nadir.",
+        "title": "Nadir: profiles, rotatable logo, GoPro MAX",
+        "text": "Nadir profiles per equipment (helmet, pole…), logo rotated 0–359°, area up to 75°. Works on GoPro MAX 360° pictures: metadata kept, the rest of the picture is never recompressed.",
         "link": "guide/#3-the-screen"
       }
     },

@@ -1,10 +1,22 @@
 {
   "_lisez-moi": "Nouveautés affichées sur le site. Rédigées à la main (ou par le skill /update-site) : uniquement des fonctionnalités utiles à l'utilisateur, jamais de modification technique. « reviewed » = dernier commit de chaque outil déjà passé en revue. « link » est relatif à la page de l'outil (ex. guide/#8-exporter). Chaque entrée porte aussi sa traduction anglaise dans « en » ({ title, text }) : obligatoire (npm run check).",
   "reviewed": {
-    "qhess34/geosillage": "fc13d51c92e6caa73ef4fd97a3a3b68964d0087e",
+    "qhess34/geosillage": "b09c67a4033e659d272deac92f7c8c23ba0c06c5",
     "qhess34/pan360-fixexif": "9010a84671804cce3d152a0d4997812392be76d1"
   },
   "entries": [
+    {
+      "date": "2026-12-22",
+      "tool": "geosillage",
+      "title": "Nadir : profils par matériel et logo orientable",
+      "text": "Enregistrez vos réglages de nadir par matériel (casque, perche…) et appliquez-les à un projet. Le logo peut tourner de 0 à 359°, et la zone couverte s’étend jusqu’à 75° du nadir.",
+      "link": "guide/#3-lécran",
+      "en": {
+        "title": "Nadir: profiles per equipment and rotatable logo",
+        "text": "Save your nadir settings per equipment (helmet, pole…) and apply them to a project. The logo can be rotated from 0 to 359°, and the covered area extends up to 75° from the nadir.",
+        "link": "guide/#3-the-screen"
+      }
+    },
     {
       "date": "2026-12-21",
       "tool": "geosillage",
